@@ -30,7 +30,7 @@
         }
     </script>
 </head>
-<body class="bg-[#050507] text-slate-200 font-sans antialiased selection:bg-[#2563eb] selection:text-white min-h-screen flex flex-col justify-between relative overflow-hidden">
+<body class="bg-[#050507] text-slate-200 font-sans antialiased selection:bg-[#2563eb] selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden overflow-y-auto">
 
     <!-- Subtle Geometric Grid Background -->
     <div class="fixed inset-0 -z-20 pointer-events-none opacity-25"
@@ -76,74 +76,69 @@
                 Designing and building interactive browser games and digital experiences powered by AI.
             </p>
 
-            <!-- Centered AI Project Cards Grid -->
-            <section aria-label="Featured AI Projects" class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-left mb-10">
+            <!-- Centered AI Project Cards Grid (3 Columns on Desktop) -->
+            <section aria-label="Featured AI Projects" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left mb-12">
                 
-                <!-- Card 1: Basketball 2K26 Sim -->
+                <!-- Card 1: pain -->
                 <article class="group relative rounded-3xl bg-[#0b1120]/75 border border-slate-800/90 hover:border-[#38bdf8]/60 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_15px_40px_-10px_rgba(37,99,235,0.35)] flex flex-col justify-between">
-                    <!-- Custom Dark & Electric Blue Futuristic Basketball SVG Art -->
-                    <div class="relative h-48 sm:h-52 w-full bg-gradient-to-br from-[#060913] via-[#0b1736] to-[#050507] border-b border-slate-800/80 overflow-hidden flex items-center justify-center">
-                        <!-- Subtle radial glow -->
-                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(56,189,248,0.22),transparent_65%)] group-hover:scale-110 transition-transform duration-500"></div>
+                    <!-- Custom Dark & Electric Blue Cyber-Court & Shot Meter SVG Art -->
+                    <div class="relative h-48 w-full bg-gradient-to-br from-[#060913] via-[#0b1736] to-[#050507] border-b border-slate-800/80 overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(56,189,248,0.24),transparent_65%)] group-hover:scale-110 transition-transform duration-500"></div>
                         
                         <svg viewBox="0 0 400 200" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- Isometric Perspective Court Lines -->
-                            <path d="M20 175 L110 115 L360 115 L390 175 Z" stroke="#1e3a8a" stroke-width="1.5" fill="rgba(37,99,235,0.06)"/>
-                            <path d="M210 115 L185 175" stroke="#1e3a8a" stroke-width="1.5"/>
-                            <ellipse cx="198" cy="145" rx="32" ry="12" stroke="#2563eb" stroke-width="1.5"/>
-                            <path d="M295 115 C265 130 265 160 315 175" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Isometric Cyber Court -->
+                            <path d="M20 175 L105 118 L360 118 L390 175 Z" stroke="#1e3a8a" stroke-width="1.5" fill="rgba(37,99,235,0.06)"/>
+                            <ellipse cx="195" cy="146" rx="30" ry="11" stroke="#2563eb" stroke-width="1.5"/>
                             
                             <!-- Hoop Stanchion & Glass Backboard -->
-                            <path d="M342 132 L342 75 L322 65" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M342 134 L342 75 L322 65" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
                             <rect x="304" y="42" width="34" height="26" rx="3" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.75"/>
                             <rect x="313" y="51" width="14" height="11" rx="1" stroke="#93c5fd" stroke-width="1.25"/>
                             <!-- Rim & Net -->
                             <ellipse cx="296" cy="64" rx="11" ry="3.5" stroke="#38bdf8" stroke-width="2.2"/>
                             <path d="M286 65 L290 80 L302 80 L306 65 M291 66 L293 80 M301 66 L299 80" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.2"/>
 
+                            <!-- Curved Shot Meter Arc with Perfect Release Zone -->
+                            <path d="M92 128 A 56 56 0 0 1 118 52" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M97 96 A 56 56 0 0 1 112 61" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+                            <circle cx="105" cy="76" r="4" fill="#ffffff"/>
+
                             <!-- Glowing Shot Trajectory Arc -->
-                            <path d="M115 112 Q205 12 292 58" stroke="url(#shotTrail)" stroke-width="2.5" stroke-dasharray="5 5"/>
+                            <path d="M135 106 Q215 16 292 58" stroke="url(#painShotTrail)" stroke-width="2.5" stroke-dasharray="5 5"/>
                             
-                            <!-- Stylized Cyber Basketball -->
+                            <!-- Cyber Basketball -->
                             <g class="group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform duration-500">
-                                <circle cx="152" cy="74" r="20" fill="url(#ballGrad)" stroke="#38bdf8" stroke-width="1.75"/>
-                                <path d="M133 74 C145 70 159 70 171 74" stroke="#050507" stroke-width="1.5"/>
-                                <path d="M152 54 C147 67 147 81 152 94" stroke="#050507" stroke-width="1.5"/>
-                                <path d="M138 60 C146 68 146 80 138 88" stroke="#050507" stroke-width="1.5"/>
-                                <path d="M166 60 C158 68 158 80 166 88" stroke="#050507" stroke-width="1.5"/>
+                                <circle cx="172" cy="70" r="18" fill="url(#painBallGrad)" stroke="#38bdf8" stroke-width="1.75"/>
+                                <path d="M155 70 C166 66 178 66 189 70" stroke="#050507" stroke-width="1.5"/>
+                                <path d="M172 52 C168 64 168 76 172 88" stroke="#050507" stroke-width="1.5"/>
                             </g>
 
                             <defs>
-                                <linearGradient id="shotTrail" x1="115" y1="112" x2="292" y2="58" gradientUnits="userSpaceOnUse">
+                                <linearGradient id="painShotTrail" x1="135" y1="106" x2="292" y2="58" gradientUnits="userSpaceOnUse">
                                     <stop stop-color="#2563eb" stop-opacity="0.1"/>
                                     <stop offset="1" stop-color="#38bdf8"/>
                                 </linearGradient>
-                                <radialGradient id="ballGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(146 68) rotate(45) scale(28)">
+                                <radialGradient id="painBallGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(166 64) rotate(45) scale(26)">
                                     <stop stop-color="#38bdf8"/>
                                     <stop offset="0.65" stop-color="#2563eb"/>
                                     <stop offset="1" stop-color="#1e3a8a"/>
                                 </radialGradient>
                             </defs>
                         </svg>
-
-                        <!-- Top-left AI Badge -->
-                        <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#050507]/80 text-[#38bdf8] border border-[#38bdf8]/30 backdrop-blur-md">
-                            Sports Sim &bull; AI Built
-                        </span>
                     </div>
 
                     <!-- Card Content -->
                     <div class="p-6 flex flex-col flex-grow justify-between">
                         <div>
                             <h2 class="text-xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-2">
-                                Basketball 2K26 Sim
+                                pain
                             </h2>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
-                                A fast-paced basketball simulation game inspired by NBA 2K26, featuring dynamic court action, shot mechanics, and smooth hoops gameplay.
+                                lots of green effects and emotes when I get green
                             </p>
                         </div>
 
-                        <a href="https://leonelteixeira67.github.io/portfolio/sim1.html"
+                        <a href="https://leonelteixeira67.github.io/portfolio/game1.html"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white bg-[#2563eb] hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_25px_rgba(56,189,248,0.5)] transition-all duration-300">
@@ -155,19 +150,20 @@
                     </div>
                 </article>
 
-                <!-- Card 2: Dino Apex Arena -->
+                <!-- Card 2: Apex arena -->
                 <article class="group relative rounded-3xl bg-[#0b1120]/75 border border-slate-800/90 hover:border-[#38bdf8]/60 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_15px_40px_-10px_rgba(37,99,235,0.35)] flex flex-col justify-between">
-                    <!-- Custom Dark & Electric Blue Apex Dinosaur Evolution SVG Art -->
-                    <div class="relative h-48 sm:h-52 w-full bg-gradient-to-br from-[#060913] via-[#091530] to-[#050507] border-b border-slate-800/80 overflow-hidden flex items-center justify-center">
-                        <!-- Subtle radial glow -->
+                    <!-- Custom Dark & Electric Blue Apex Dinosaur Radar SVG Art -->
+                    <div class="relative h-48 w-full bg-gradient-to-br from-[#060913] via-[#091530] to-[#050507] border-b border-slate-800/80 overflow-hidden flex items-center justify-center">
                         <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(37,99,235,0.28),transparent_65%)] group-hover:scale-110 transition-transform duration-500"></div>
 
                         <svg viewBox="0 0 400 200" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- Energy Pulse Rings -->
+                            <!-- Prehistoric Arena Radar Rings -->
                             <circle cx="205" cy="105" r="76" stroke="#1e3a8a" stroke-width="1" stroke-dasharray="6 6"/>
                             <circle cx="205" cy="105" r="54" stroke="#2563eb" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <line x1="120" y1="105" x2="290" y2="105" stroke="#1e3a8a" stroke-opacity="0.5" stroke-width="1"/>
+                            <line x1="205" y1="22" x2="205" y2="185" stroke="#1e3a8a" stroke-opacity="0.5" stroke-width="1"/>
 
-                            <!-- Evolution Energy Orbs / Smaller Prey Silhouettes -->
+                            <!-- Evolution Energy Orbs / Smaller Prey Blips -->
                             <circle cx="95" cy="128" r="6" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
                             <circle cx="122" cy="82" r="4.5" fill="#2563eb" fill-opacity="0.4" stroke="#60a5fa" stroke-width="1.2"/>
                             <circle cx="312" cy="76" r="7" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
@@ -176,51 +172,128 @@
                             <!-- Geometric Cyber Apex T-Rex Silhouette -->
                             <g class="group-hover:scale-105 origin-center transition-transform duration-500">
                                 <path d="M135 152 L162 122 L176 92 L198 62 L248 56 L266 72 L244 82 L262 90 L236 96 L224 114 L238 122 L230 128 L214 120 L204 142 L214 166 L196 166 L190 146 L176 166 L160 166 L168 142 L135 152 Z"
-                                      fill="url(#dinoGrad)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+                                      fill="url(#apexDinoGrad)" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
                                 <!-- Glowing Cyber Eye & Dorsal Spikes -->
                                 <circle cx="234" cy="67" r="2.8" fill="#ffffff"/>
                                 <path d="M188 74 L182 64 L195 66 M177 88 L170 79 L183 80 M167 104 L159 96 L172 97" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
                             </g>
 
                             <!-- Ground Horizon Line -->
-                            <line x1="40" y1="167" x2="360" y2="167" stroke="url(#horizonGrad)" stroke-width="1.5"/>
+                            <line x1="40" y1="167" x2="360" y2="167" stroke="url(#apexHorizonGrad)" stroke-width="1.5"/>
 
                             <defs>
-                                <linearGradient id="dinoGrad" x1="145" y1="56" x2="255" y2="166" gradientUnits="userSpaceOnUse">
+                                <linearGradient id="apexDinoGrad" x1="145" y1="56" x2="255" y2="166" gradientUnits="userSpaceOnUse">
                                     <stop stop-color="#38bdf8" stop-opacity="0.45"/>
                                     <stop offset="0.55" stop-color="#2563eb" stop-opacity="0.6"/>
                                     <stop offset="1" stop-color="#0f172a" stop-opacity="0.9"/>
                                 </linearGradient>
-                                <linearGradient id="horizonGrad" x1="40" y1="167" x2="360" y2="167" gradientUnits="userSpaceOnUse">
+                                <linearGradient id="apexHorizonGrad" x1="40" y1="167" x2="360" y2="167" gradientUnits="userSpaceOnUse">
                                     <stop stop-color="#2563eb" stop-opacity="0"/>
                                     <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.6"/>
                                     <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
                                 </linearGradient>
                             </defs>
                         </svg>
-
-                        <!-- Top-left AI Badge -->
-                        <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#050507]/80 text-[#38bdf8] border border-[#38bdf8]/30 backdrop-blur-md">
-                            Action Survival &bull; AI Built
-                        </span>
                     </div>
 
                     <!-- Card Content -->
                     <div class="p-6 flex flex-col flex-grow justify-between">
                         <div>
                             <h2 class="text-xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-2">
-                                Dino Apex Arena
+                                Apex arena
                             </h2>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
-                                An action-packed dinosaur survival game where you devour smaller dinos to evolve, grow stronger, and take down massive bosses.
+                                lots of dinos to eat and get stronger
                             </p>
                         </div>
 
-                        <a href="https://leonelteixeira67.github.io/portfolio/game1.html"
+                        <a href="https://leonelteixeira67.github.io/portfolio/sim1.html"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white bg-[#2563eb] hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_25px_rgba(56,189,248,0.5)] transition-all duration-300">
-                            <span>Play Game</span>
+                            <span>Launch Sim</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 3: Maple -->
+                <article class="group relative rounded-3xl bg-[#0b1120]/75 border border-slate-800/90 hover:border-[#38bdf8]/60 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_15px_40px_-10px_rgba(37,99,235,0.35)] flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                    <!-- Custom Dark & Electric Blue Digital Forest & Wildlife SVG Art -->
+                    <div class="relative h-48 w-full bg-gradient-to-br from-[#060913] via-[#0a1938] to-[#050507] border-b border-slate-800/80 overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_35%_35%,rgba(56,189,248,0.22),transparent_65%)] group-hover:scale-110 transition-transform duration-500"></div>
+
+                        <svg viewBox="0 0 400 200" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Ambient Digital Moon / Orb -->
+                            <circle cx="92" cy="54" r="22" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+
+                            <!-- Distant Mountain / Forest Ridge -->
+                            <path d="M25 162 L95 102 L165 148 L245 92 L345 162" stroke="#1e3a8a" stroke-width="1.5" fill="rgba(30,58,138,0.15)"/>
+
+                            <!-- Left Geometric Cyber Pine Tree -->
+                            <g class="group-hover:-translate-y-0.5 transition-transform duration-500">
+                                <polygon points="118,52 86,102 103,102 78,138 158,138 133,102 150,102" fill="url(#mapleTreeGrad)" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+                                <rect x="113" y="138" width="10" height="24" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.2"/>
+                            </g>
+
+                            <!-- Right Geometric Cyber Maple / Pine Tree -->
+                            <g class="group-hover:-translate-y-1 transition-transform duration-500">
+                                <polygon points="295,42 258,98 278,98 248,142 342,142 312,98 332,98" fill="url(#mapleTreeGrad)" stroke="#60a5fa" stroke-width="1.6" stroke-linejoin="round"/>
+                                <rect x="290" y="142" width="10" height="20" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.2"/>
+                            </g>
+
+                            <!-- Geometric Wildlife Stag Silhouette in Center Clearing -->
+                            <g class="group-hover:translate-x-1 transition-transform duration-500">
+                                <!-- Body & Legs -->
+                                <path d="M182 162 L185 138 L178 124 L214 122 L222 105 L234 103 L230 112 L220 116 L218 138 L222 162 M191 138 L190 162 M210 138 L212 162"
+                                      stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Glowing Antlers -->
+                                <path d="M225 104 L222 88 L215 82 M222 94 L229 86 M230 103 L234 87 L241 81"
+                                      stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="229" cy="107" r="1.8" fill="#ffffff"/>
+                            </g>
+
+                            <!-- Floating Fireflies / Ecosystem Data Nodes -->
+                            <circle cx="166" cy="84" r="2.5" fill="#38bdf8"/>
+                            <circle cx="244" cy="70" r="2" fill="#93c5fd"/>
+                            <circle cx="198" cy="64" r="2.5" fill="#38bdf8"/>
+
+                            <!-- Ground Horizon Line -->
+                            <line x1="30" y1="162" x2="370" y2="162" stroke="url(#mapleHorizonGrad)" stroke-width="1.5"/>
+
+                            <defs>
+                                <linearGradient id="mapleTreeGrad" x1="118" y1="45" x2="118" y2="142" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38bdf8" stop-opacity="0.35"/>
+                                    <stop offset="0.6" stop-color="#2563eb" stop-opacity="0.45"/>
+                                    <stop offset="1" stop-color="#0f172a" stop-opacity="0.85"/>
+                                </linearGradient>
+                                <linearGradient id="mapleHorizonGrad" x1="30" y1="162" x2="370" y2="162" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#2563eb" stop-opacity="0"/>
+                                    <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.65"/>
+                                    <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold text-white group-hover:text-[#38bdf8] transition-colors mb-2">
+                                Maple
+                            </h2>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                                lot of trees and animals
+                            </p>
+                        </div>
+
+                        <a href="https://leonelteixeira67.github.io/portfolio/sim2.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl text-sm font-semibold text-white bg-[#2563eb] hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_25px_rgba(56,189,248,0.5)] transition-all duration-300">
+                            <span>Launch Sim</span>
                             <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
