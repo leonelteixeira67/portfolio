@@ -1,1084 +1,1266 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Hub & The Anthropocene Reviewed — ELA Survival Guide</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Newsreader (Editorial Serif) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
-  <!-- Font Awesome for crisp icons & stars -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>la pasta alfredo con camarones</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Newsreader', 'serif'],
-          },
-          colors: {
-            obsidian: '#0d0f12',
-            charcoal: '#15181e',
-            slatecard: '#1c2028',
-            parchment: '#f4efe6',
-            parchmentMuted: '#b8b0a2',
-            amberStar: '#f59e0b',
-            amberGlow: '#fbbf24',
-          }
+        :root {
+            --bg-black: #0a0a0c;
+            --text-light: #f3f2f2;
+            --accent-purple: #980bb8;
+            --accent-cyan: #0bd1db;
+            --alfredo-cream: #fdf6e3;
+            --shrimp-coral: #ff7f66;
         }
-      }
-    }
-  </script>
 
-  <style>
-    /* Custom scrollbar & refined card aesthetics */
-    body {
-      background-color: #0d0f12;
-      color: #f4efe6;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-    /* =========================================================================
-       SUPER SIMPLE PORTFOLIO CARDS (.card)
-       Styled so you ONLY have to write:
-       <a class="card" href="./project-1.html" target="_blank"><h3>Title</h3></a>
-       ========================================================================= */
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 124px;
-      padding: 1.5rem;
-      border-radius: 1rem;
-      background: linear-gradient(145deg, rgba(28, 32, 40, 0.92), rgba(21, 24, 30, 0.96));
-      border: 1px solid rgba(244, 239, 230, 0.1);
-      text-decoration: none;
-      color: #f4efe6;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow: hidden;
-      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
-    }
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 16px;
+        }
 
-    .card::before {
-      content: "★ ★ ★ ★ ★";
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      color: #f59e0b;
-      opacity: 0.75;
-      margin-bottom: 0.75rem;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+        /* Header & Portfolio Aesthetic */
+        .header {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
 
-    .card::after {
-      content: "Open Project →";
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #b8b0a2;
-      margin-top: 0.75rem;
-      transition: color 0.25s ease, transform 0.25s ease;
-    }
+        .title-group h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, var(--alfredo-cream), var(--shrimp-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: lowercase;
+        }
 
-    .card h3 {
-      font-family: 'Newsreader', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: #f4efe6;
-      margin: 0;
-      transition: color 0.25s ease;
-    }
+        .title-group span {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: 0 16px 36px -8px rgba(245, 158, 11, 0.16);
-      background: linear-gradient(145deg, rgba(35, 40, 50, 0.98), rgba(24, 28, 36, 0.98));
-    }
+        .scoreboard {
+            display: flex;
+            gap: 20px;
+            background: rgba(243, 242, 242, 0.05);
+            border: 1px solid rgba(243, 242, 242, 0.12);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
 
-    .card:hover::before {
-      opacity: 1;
-      transform: translateX(2px);
-    }
+        .score-item span {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            margin-left: 4px;
+        }
 
-    .card:hover h3 {
-      color: #fbbf24;
-    }
+        .highscore-item span {
+            color: var(--accent-purple);
+            font-weight: 800;
+            margin-left: 4px;
+        }
 
-    .card:hover::after {
-      color: #f4efe6;
-      transform: translateX(4px);
-    }
+        /* Canvas Wrapper */
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 16 / 9;
+            background: var(--alfredo-cream);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(152, 11, 184, 0.4);
+        }
 
-    /* Active featured card badge */
-    .card.featured-card {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: linear-gradient(145deg, rgba(42, 36, 26, 0.65), rgba(21, 24, 30, 0.96));
-    }
-    .card.featured-card::after {
-      content: "Active Below ↓";
-      color: #fbbf24;
-    }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 
-    /* Subtle museum grain & glow */
-    .hero-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12) 0%, rgba(13, 15, 18, 0) 65%);
-    }
+        /* Clean Minimal Overlays */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 12, 0.84);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 0.25s ease;
+            z-index: 10;
+        }
 
-    /* Custom range slider */
-    input[type=range] {
-      -webkit-appearance: none;
-      background: transparent;
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      background: #f59e0b;
-      cursor: pointer;
-      margin-top: -6px;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
-    }
-    input[type=range]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 6px;
-      cursor: pointer;
-      background: #2d333f;
-      border-radius: 999px;
-    }
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
 
-    /* Custom scrollbar for chat */
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: rgba(21, 24, 30, 0.5);
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(244, 239, 230, 0.15);
-      border-radius: 999px;
-    }
-  </style>
+        .overlay h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .overlay p {
+            max-width: 480px;
+            color: rgba(243, 242, 242, 0.78);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .controls-badge {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .key-pill {
+            background: rgba(243, 242, 242, 0.08);
+            border: 1px solid rgba(11, 209, 219, 0.4);
+            color: var(--text-light);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .key-pill strong {
+            color: var(--accent-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), #6f0787);
+            color: var(--text-light);
+            border: 1px solid var(--accent-cyan);
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 8px 24px rgba(152, 11, 184, 0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(11, 209, 219, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Touch Controls for Mobile / Tablet */
+        .touch-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 960px;
+            margin-top: 14px;
+            gap: 12px;
+        }
+
+        .dpad-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .touch-btn {
+            background: rgba(243, 242, 242, 0.07);
+            border: 1px solid rgba(243, 242, 242, 0.18);
+            color: var(--text-light);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .touch-btn:active {
+            background: var(--accent-purple);
+            border-color: var(--accent-cyan);
+        }
+
+        @media (min-width: 769px) {
+            .touch-bar {
+                opacity: 0.65;
+            }
+            .touch-bar:hover {
+                opacity: 1;
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body>
 
-  <!-- Toast / Message Notification Banner (Replaces alert()) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-charcoal border border-amber-500/40 shadow-2xl text-parchment text-sm font-medium">
-      <i class="fa-solid fa-circle-check text-amber-400"></i>
-      <span id="toast-message">Copied to clipboard!</span>
+    <!-- Minimal Portfolio Header -->
+    <div class="header">
+        <div class="title-group">
+            <span>Physics Launcher</span>
+            <h1>la pasta alfredo con camarones</h1>
+        </div>
+        <div class="scoreboard">
+            <div class="score-item">SCORE <span id="uiScore">0</span></div>
+            <div class="highscore-item">BEST <span id="uiHighScore">0</span></div>
+        </div>
     </div>
-  </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-serif font-bold text-lg">
-          ★
-        </div>
-        <div>
-          <span class="font-serif font-bold text-lg tracking-tight text-parchment">My Hub</span>
-          <span class="hidden sm:inline-block text-xs text-parchmentMuted ml-2 px-2 py-0.5 rounded-full bg-white/5 border border-white/10">Portfolio + ELA Survival Kit</span>
-        </div>
-      </div>
+    <!-- Main Game Canvas Container -->
+    <div class="canvas-container" id="canvasContainer">
+        <canvas id="gameCanvas"></canvas>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="toggleCodeModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-2">
-          <i class="fa-solid fa-code"></i>
-          <span>How to Add Cards</span>
-        </button>
-        <a href="#anthropocene-guide" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 hover:bg-white/10 text-parchment border border-white/10 transition">
-          Jump to Book Guide ↓
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================================
-       SECTION 1: SUPER-SIMPLE PROJECT PORTFOLIO GRID
-       ========================================================================= -->
-  <section class="relative border-b border-white/10 bg-charcoal/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
-            <i class="fa-solid fa-layer-group"></i> My Projects Showcase
-          </div>
-          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-parchment">
-            All My Class Projects
-          </h1>
-          <p class="text-sm text-parchmentMuted mt-1">
-            Super easy to expand—just copy &amp; paste 3 lines of HTML in the code to add a new card.
-          </p>
-        </div>
-
-        <button onclick="copyCardSnippet()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-slatecard hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-parchment flex items-center gap-2 transition shadow-sm">
-          <i class="fa-regular fa-copy text-amber-400"></i>
-          <span>Copy 3-Line Card Code</span>
-        </button>
-      </div>
-
-      <!-- =====================================================================
-           👇 LOOK HERE! TO ADD A NEW PROJECT CARD, JUST DUPLICATE ONE <a class="card"> BLOCK BELOW! 👇
-           Example:
-           <a class="card" href="./project-4.html" target="_blank">
-             <h3>My New Project Title</h3>
-           </a>
-           ===================================================================== -->
-      <div id="project-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-        <!-- CARD 1: Featured Interactive App on this page -->
-        <a class="card featured-card" href="#anthropocene-guide">
-          <h3>The Anthropocene Reviewed (ELA Guide)</h3>
-        </a>
-
-        <!-- CARD 2: Simple copy-pasteable card -->
-        <a class="card" href="./project-1.html" target="_blank">
-          <h3>Project Title</h3>
-        </a>
-
-        <!-- CARD 3: Simple copy-pasteable card -->
-        <a class="card" href="./project-2.html" target="_blank">
-          <h3>Second Project</h3>
-        </a>
-
-        <!-- CARD 4: Simple copy-pasteable card -->
-        <a class="card" href="./project-3.html" target="_blank">
-          <h3>History Timeline App</h3>
-        </a>
-
-        <!-- 👆 PASTE MORE <a class="card"> BLOCKS RIGHT ABOVE THIS LINE! 👆 -->
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       SECTION 2: THE ANTHROPOCENE REVIEWED — ANTI-READING SURVIVAL GUIDE
-       ========================================================================= -->
-  <main id="anthropocene-guide" class="hero-glow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-
-      <!-- Hero Header -->
-      <div class="max-w-3xl mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-4">
-          <span>★★★★★</span>
-          <span>Anti-Reading ELA Survival Kit</span>
-        </div>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-parchment leading-tight">
-          The Anthropocene Reviewed
-          <span class="block text-amber-400 italic font-normal text-2xl sm:text-3xl mt-1">by John Green — Without Having to Slog Through 300 Pages</span>
-        </h2>
-        <p class="text-parchmentMuted text-base sm:text-lg mt-4 leading-relaxed">
-          Hate reading? No problem. Get the exact structure ("plot"), rapid 30-second essay breakdowns, high-scoring ELA themes, key real-life figures, and <strong class="text-parchment">chat live with John Green or Humanity itself</strong> to prep for quizzes and essays in minutes.
-        </p>
-      </div>
-
-      <!-- Quick "What Even Is The Plot?" Banner -->
-      <div class="rounded-2xl bg-charcoal border border-white/10 p-5 sm:p-6 mb-8 shadow-xl">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-3xl">
-            <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm uppercase tracking-wider">
-              <i class="fa-solid fa-bolt"></i> Crucial Cheat-Code Before Your Quiz
-            </div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-parchment">
-              Spoiler Alert: There Is NO Traditional Fiction Plot!
-            </h3>
-            <p class="text-sm sm:text-base text-parchmentMuted leading-relaxed">
-              If your teacher asks "what happens in the plot," don't say it's a novel! It's a <span class="text-parchment font-medium">collection of 44 non-fiction personal essays</span>. In every chapter, John Green reviews a random human-made or human-affected thing—like <em>Diet Dr Pepper</em>, <em>Canada Geese</em>, or <em>Halley's Comet</em>—on a <span class="text-amber-400 font-semibold">5-star scale</span>, secretly using it to talk about anxiety, hope, mortality, and what it means to be alive right now.
+        <!-- Start / Game Over Overlay -->
+        <div class="overlay" id="menuOverlay">
+            <h2 id="overlayTitle">la pasta alfredo con camarones</h2>
+            <p id="overlayDesc">
+                Drag/aim & launch your jumbo shrimp across the creamy Alfredo plains! Use <strong>W A S D</strong> or <strong>Arrow Keys</strong> to steer and hop over Giant Meatballs & Pepper Mills, grab the rare glowing <strong>2X Double Points</strong> orb every 15s, and reach the finish line before the Pasta Police catch up!
             </p>
-          </div>
-          <div class="flex-shrink-0 bg-obsidian/80 border border-white/10 rounded-xl p-4 sm:min-w-[240px]">
-            <div class="text-xs text-parchmentMuted uppercase tracking-wider mb-1">The Formula of Every Essay</div>
-            <ul class="text-xs sm:text-sm space-y-2 text-parchment">
-              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">1.</span> Weird/cool history fact</li>
-              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">2.</span> Personal story from John's life</li>
-              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">3.</span> Deep truth about humanity</li>
-              <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">4.</span> Final 1-to-5 Star Rating ★</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Navigation Tabs -->
-      <div class="flex flex-wrap gap-2 mb-8 border-b border-white/10 pb-4" role="tablist">
-        <button onclick="switchTab('essays')" id="tab-essays" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-obsidian shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
-          <i class="fa-solid fa-star-half-stroke"></i>
-          <span>Essay &amp; Rating Explorer</span>
-        </button>
-        <button onclick="switchTab('themes')" id="tab-themes" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal hover:bg-white/10 text-parchment border border-white/10 transition flex items-center gap-2">
-          <i class="fa-solid fa-lightbulb"></i>
-          <span>Themes &amp; Essay Hooks</span>
-        </button>
-        <button onclick="switchTab('characters')" id="tab-characters" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal hover:bg-white/10 text-parchment border border-white/10 transition flex items-center gap-2">
-          <i class="fa-solid fa-users"></i>
-          <span>The "Cast" (Key Figures)</span>
-        </button>
-        <button onclick="switchTab('chat')" id="tab-chat" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal hover:bg-white/10 text-parchment border border-white/10 transition flex items-center gap-2">
-          <i class="fa-solid fa-comments text-amber-400"></i>
-          <span>Live AI Chat with the Cast</span>
-          <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">LIVE</span>
-        </button>
-      </div>
-
-      <!-- =====================================================================
-           TAB 1: ESSAY & STAR-RATING EXPLORER
-           ===================================================================== -->
-      <div id="panel-essays" class="tab-panel">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h3 class="font-serif text-2xl font-bold text-parchment">Must-Know Essays (30-Second Summaries)</h3>
-            <p class="text-sm text-parchmentMuted">Click any essay to get the summary, quotes for class, and rate it yourself.</p>
-          </div>
-          <!-- Filter pills -->
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterEssays('all')" class="essay-filter active px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40">All Key Essays</button>
-            <button onclick="filterEssays('high')" class="essay-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal text-parchmentMuted border border-white/10 hover:text-parchment">4.5–5 Stars</button>
-            <button onclick="filterEssays('low')" class="essay-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal text-parchmentMuted border border-white/10 hover:text-parchment">Low Rated (1–3★)</button>
-          </div>
-        </div>
-
-        <div id="essays-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           TAB 2: THEMES & ELA ESSAY CHEAT-SHEET
-           ===================================================================== -->
-      <div id="panel-themes" class="tab-panel hidden">
-        <div class="mb-6">
-          <h3 class="font-serif text-2xl font-bold text-parchment">Core Themes &amp; Instant Thesis Generators</h3>
-          <p class="text-sm text-parchmentMuted">Use these exact themes and ready-to-copy thesis hooks to sound like you read every word.</p>
-        </div>
-
-        <div id="themes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           TAB 3: CHARACTERS / REAL-LIFE FIGURES
-           ===================================================================== -->
-      <div id="panel-characters" class="tab-panel hidden">
-        <div class="mb-6">
-          <h3 class="font-serif text-2xl font-bold text-parchment">The Real-Life "Characters" of the Book</h3>
-          <p class="text-sm text-parchmentMuted">Since it's memoir + essays, these are the recurring voices and forces that drive the whole book.</p>
-        </div>
-
-        <div id="characters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           TAB 4: LIVE AI CHAT WITH THE CAST (GEMINI API)
-           ===================================================================== -->
-      <div id="panel-chat" class="tab-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-          <!-- Left Sidebar: Persona Selector & Quick Prompts -->
-          <div class="lg:col-span-4 space-y-5">
-            <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
-              <h3 class="font-serif text-lg font-bold text-parchment mb-1">1. Choose Who to Chat With</h3>
-              <p class="text-xs text-parchmentMuted mb-4">Each persona knows the entire book inside out.</p>
-
-              <div class="space-y-2.5" id="persona-selector">
-                <button onclick="selectPersona('john')" id="persona-btn-john" class="persona-btn w-full text-left p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/50 transition flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 font-serif font-bold flex-shrink-0">JG</div>
-                  <div>
-                    <div class="font-semibold text-sm text-parchment flex items-center gap-2">
-                      John Green
-                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Author</span>
-                    </div>
-                    <p class="text-xs text-parchmentMuted mt-0.5">Thoughtful, anxious, obsessed with Diet Dr Pepper &amp; finding hope.</p>
-                  </div>
-                </button>
-
-                <button onclick="selectPersona('anthropocene')" id="persona-btn-anthropocene" class="persona-btn w-full text-left p-3.5 rounded-xl bg-obsidian/60 hover:bg-white/5 border border-white/10 transition flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 font-serif font-bold flex-shrink-0">🌍</div>
-                  <div>
-                    <div class="font-semibold text-sm text-parchment flex items-center gap-2">
-                      The Anthropocene
-                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Humanity</span>
-                    </div>
-                    <p class="text-xs text-parchmentMuted mt-0.5">The current geological age—powerful, messy, vulnerable &amp; self-aware.</p>
-                  </div>
-                </button>
-
-                <button onclick="selectPersona('hank')" id="persona-btn-hank" class="persona-btn w-full text-left p-3.5 rounded-xl bg-obsidian/60 hover:bg-white/5 border border-white/10 transition flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-300 font-serif font-bold flex-shrink-0">HG</div>
-                  <div>
-                    <div class="font-semibold text-sm text-parchment flex items-center gap-2">
-                      Hank Green
-                      <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">Brother</span>
-                    </div>
-                    <p class="text-xs text-parchmentMuted mt-0.5">Energetic science nerd who explains John's deep metaphors simply.</p>
-                  </div>
-                </button>
-              </div>
+            <div class="controls-badge">
+                <div class="key-pill"><strong>W / ↑</strong> Flap Boost Up</div>
+                <div class="key-pill"><strong>S / ↓</strong> Fast Dive</div>
+                <div class="key-pill"><strong>A / D</strong> Air Slow / Turbo</div>
+                <div class="key-pill"><strong>DRAG / SPACE</strong> Aim & Launch</div>
             </div>
-
-            <!-- Quick-Fire Study Prompts -->
-            <div class="rounded-2xl bg-charcoal border border-white/10 p-5">
-              <h3 class="font-serif text-lg font-bold text-parchment mb-1">2. One-Tap Cheat Prompts</h3>
-              <p class="text-xs text-parchmentMuted mb-3">Click any prompt to ask instantly:</p>
-              <div class="space-y-2">
-                <button onclick="sendQuickPrompt('Give me a 3-sentence summary of the whole book for my ELA quiz tomorrow.')" class="w-full text-left text-xs p-2.5 rounded-xl bg-obsidian/70 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-parchment transition">
-                  ⚡ "Give me a 3-sentence summary for my quiz tomorrow"
-                </button>
-                <button onclick="sendQuickPrompt('Why did you give Diet Dr Pepper 4 stars, and how does it connect to the themes of the book?')" class="w-full text-left text-xs p-2.5 rounded-xl bg-obsidian/70 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-parchment transition">
-                  🥤 "Why did you give Diet Dr Pepper 4 stars?"
-                </button>
-                <button onclick="sendQuickPrompt('Help me write an A+ thesis statement about hope and human vulnerability using two essays from the book.')" class="w-full text-left text-xs p-2.5 rounded-xl bg-obsidian/70 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-parchment transition">
-                  📝 "Help me write an ELA thesis statement"
-                </button>
-                <button onclick="sendQuickPrompt('What is the lowest-rated thing in the book and why?')" class="w-full text-left text-xs p-2.5 rounded-xl bg-obsidian/70 hover:bg-amber-500/15 border border-white/10 hover:border-amber-500/40 text-parchment transition">
-                  📉 "What gets the worst star rating in the book?"
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Chat Window -->
-          <div class="lg:col-span-8 rounded-2xl bg-charcoal border border-white/10 flex flex-col h-[580px] overflow-hidden shadow-2xl">
-            <!-- Chat Header -->
-            <div class="px-5 py-4 border-b border-white/10 bg-obsidian/60 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div id="active-chat-avatar" class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 font-serif font-bold">
-                  JG
-                </div>
-                <div>
-                  <h4 id="active-chat-name" class="font-semibold text-sm text-parchment">John Green</h4>
-                  <p id="active-chat-status" class="text-xs text-emerald-400 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Online • Ready to help you pass ELA
-                  </p>
-                </div>
-              </div>
-              <button onclick="clearChat()" class="text-xs text-parchmentMuted hover:text-parchment px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition">
-                Reset Chat
-              </button>
-            </div>
-
-            <!-- Messages Container -->
-            <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 chat-scroll">
-              <!-- Initial Welcome Message -->
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 font-serif font-bold text-xs flex-shrink-0 mt-1">
-                  JG
-                </div>
-                <div class="bg-obsidian/90 border border-white/10 rounded-2xl rounded-tl-none p-4 max-w-[85%] text-sm text-parchment leading-relaxed">
-                  Hey! So you hate reading and you have to read <em>The Anthropocene Reviewed</em> for ELA. Honestly? Totally fair. Ask me anything about the essays, why I gave Canada Geese 2 stars, or what to say in class tomorrow so your teacher thinks you highlighted the whole book.
-                </div>
-              </div>
-            </div>
-
-            <!-- Input Form -->
-            <form onsubmit="handleChatSubmit(event)" class="p-4 border-t border-white/10 bg-obsidian/80 flex items-center gap-3">
-              <input
-                id="chat-input"
-                type="text"
-                placeholder="Ask John Green anything about the book..."
-                class="flex-1 bg-charcoal border border-white/15 focus:border-amber-500/60 focus:outline-none rounded-xl px-4 py-3 text-sm text-parchment placeholder-parchmentMuted"
-                autocomplete="off"
-              />
-              <button
-                type="submit"
-                id="chat-send-btn"
-                class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-semibold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/20 flex-shrink-0"
-              >
-                <span>Send</span>
-                <i class="fa-solid fa-paper-plane text-xs"></i>
-              </button>
-            </form>
-          </div>
-
+            <button class="btn-primary" id="startBtn">LAUNCH SHRIMP</button>
         </div>
-      </div>
-
     </div>
-  </main>
 
-  <!-- =========================================================================
-       MODAL: HOW TO ADD MORE SIMPLE PROJECT CARDS
-       ========================================================================= -->
-  <div id="code-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-charcoal border border-white/15 rounded-2xl max-w-xl w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif text-xl font-bold text-parchment">How to Add a New Project Card</h3>
-        <button onclick="toggleCodeModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-parchmentMuted hover:text-parchment flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <p class="text-sm text-parchmentMuted mb-4 leading-relaxed">
-        No CSS or JavaScript skills needed! Open this HTML file, find <code class="text-amber-300 bg-obsidian px-1.5 py-0.5 rounded">id="project-cards-grid"</code> near the top, and paste these 3 lines:
-      </p>
-      <pre class="bg-obsidian border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-amber-300 overflow-x-auto font-mono mb-4"><code>&lt;a class="card" href="./project-4.html" target="_blank"&gt;
-  &lt;h3&gt;Your New Project Title&lt;/h3&gt;
-&lt;/a&gt;</code></pre>
-      <div class="flex items-center justify-between gap-3">
-        <span class="text-xs text-parchmentMuted">The stars, hover glow, and layout happen automatically!</span>
-        <button onclick="copyCardSnippet()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-semibold text-xs sm:text-sm transition">
-          Copy Snippet
-        </button>
-      </div>
+    <!-- Accessible Controls Bar (Works for Touch & Click) -->
+    <div class="touch-bar">
+        <div class="dpad-group">
+            <button class="touch-btn" data-key="KeyA">A / ← (Slow)</button>
+            <button class="touch-btn" data-key="KeyW">W / ↑ (Hop Up)</button>
+            <button class="touch-btn" data-key="KeyS">S / ↓ (Dive)</button>
+            <button class="touch-btn" data-key="KeyD">D / → (Boost)</button>
+        </div>
+        <button class="touch-btn" id="touchLaunchBtn" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">LAUNCH</button>
     </div>
-  </div>
 
-  <!-- =========================================================================
-       JAVASCRIPT: DATA, INTERACTIVITY & GEMINI AI CHAT
-       ========================================================================= -->
-  <script>
-    // -------------------------------------------------------------------------
-    // 1. ESSAYS DATASET (Key chapters from The Anthropocene Reviewed)
-    // -------------------------------------------------------------------------
-    const ESSAYS = [
-      {
-        title: "Halley's Comet",
-        stars: 4.5,
-        category: "high",
-        tldr: "Halley's Comet swings by Earth every 75–76 years. John saw it as a kid in 1986 (it looked blurry) and hopes to live to see it again in 2061.",
-        elaGold: "Symbolizes human mortality, time, and shared wonder across generations. Great quote: 'We are only here for a brief spark of time.'",
-        vibe: "Cosmic & Emotional"
-      },
-      {
-        title: "Diet Dr Pepper",
-        stars: 4.0,
-        category: "high",
-        tldr: "A love letter to a weirdly flavored artificial soda invented in the 1960s. John drinks it daily while writing and associates it with comfort and routine.",
-        elaGold: "Shows how small, artificial, everyday pleasures can anchor us when life feels overwhelming or scary.",
-        vibe: "Nostalgic & Funny"
-      },
-      {
-        title: "Canada Geese",
-        stars: 2.0,
-        category: "low",
-        tldr: "Canada geese are aggressive, loud, poop everywhere, and thrive in human-altered suburban ponds. Yet they mate for life and fiercely protect each other.",
-        elaGold: "Explores how humans reshape ecosystems—and how we judge creatures that adapt too well to the world we built.",
-        vibe: "Funny & Slightly Terrifying"
-      },
-      {
-        title: "Lascaux Cave Paintings",
-        stars: 5.0,
-        category: "high",
-        tldr: "17,000-year-old paintings of bulls and horses deep inside a French cave—eventually closed to tourists because human breath was growing mold on the art.",
-        elaGold: "The ultimate symbol of human connection across millennia: early humans saying 'We were here'—and our accidental destruction of what we love.",
-        vibe: "Deep & Awe-Inspiring"
-      },
-      {
-        title: "The Hall of Presidents",
-        stars: 1.5,
-        category: "low",
-        tldr: "Disney World's animatronic robot presidents give speeches about American idealism, which feels weirdly hollow compared to messy historical reality.",
-        elaGold: "Critiques sanitized, nostalgic myths of history versus the complicated truth of human power.",
-        vibe: "Awkward & Thought-Provoking"
-      },
-      {
-        title: "Our Capacity for Wonder",
-        stars: 5.0,
-        category: "high",
-        tldr: "Explores how adults often lose the ability to be amazed by the world, and how paying attention is an act of hope and resistance against cynicism.",
-        elaGold: "Basically the thesis statement of the entire book! Paying attention = falling in love with the world despite its flaws.",
-        vibe: "Inspiring & Heartfelt"
-      },
-      {
-        title: "Kentucky Bluegrass",
-        stars: 2.0,
-        category: "low",
-        tldr: "Americans spend billions of gallons of water and toxic chemicals maintaining uniform green lawns just to look respectable to neighbors.",
-        elaGold: "A sharp critique of conformity, status symbols, and humans trying to dominate nature for aesthetics.",
-        vibe: "Environmental & Eye-Opening"
-      },
-      {
-        title: "Scratch 'n' Sniff Stickers",
-        stars: 3.5,
-        category: "mid",
-        tldr: "Micro-encapsulated scents from 1980s childhood stickers trigger instant, powerful memories faster than sight or sound ever could.",
-        elaGold: "Connects sensory memory to nostalgia—how tiny physical objects hold entire chapters of our past.",
-        vibe: "Retro & Sensory"
-      },
-      {
-        title: "Auld Lang Syne",
-        stars: 5.0,
-        category: "high",
-        tldr: "Everyone sings this New Year's Eve song without knowing the Scots lyrics, yet it unites strangers in honoring old friends and surviving another year.",
-        elaGold: "Represents communal empathy, grief, and the beauty of traditions that bind strangers together.",
-        vibe: "Bittersweet & Uplifting"
-      }
-    ];
+    <script>
+        // =========================================================================
+        // TWEAKABLE GAME CONSTANTS (Adjust speeds, gravity, & spawn rates here!)
+        // =========================================================================
+        const LAUNCH_MAX_POWER      = 17;     // Slower, more controlled initial launch speed
+        const GRAVITY               = 0.28;   // Gentle gravity to match the slower flight speed
+        const FLAP_BOOST_POWER      = 6.0;    // Smooth upward hop impulse when pressing W / Up
+        const AIR_CONTROL_SPEED     = 0.48;   // Balanced A/S/D mid-air steering responsiveness
+        const MIN_CRUISE_SPEED      = 5.6;    // Relaxed forward cruise speed for easier dodging
+        const GROUND_BOUNCE         = 0.72;   // Bounciness off the creamy alfredo sauce
+        const GROUND_FRICTION       = 0.97;   // Slowdown when sliding on sauce
 
-    // -------------------------------------------------------------------------
-    // 2. THEMES DATASET
-    // -------------------------------------------------------------------------
-    const THEMES = [
-      {
-        title: "Hope vs. Despair in a Broken World",
-        badge: "Most Tested Theme",
-        summary: "John doesn't ignore climate change, pandemics, or mental illness. Instead, he argues that hope isn't pretending things are fine—it's choosing to love the world anyway.",
-        evidence: "Use 'Our Capacity for Wonder' + 'Halley's Comet'",
-        thesisHook: "In The Anthropocene Reviewed, John Green argues that genuine hope requires acknowledging human fragility while still choosing to pay attention to everyday beauty."
-      },
-      {
-        title: "Human Paradox: Creators & Destroyers",
-        badge: "Title Theme",
-        summary: "'The Anthropocene' is the geological era shaped by humans. We cure diseases and paint cave art, yet we also pollute the planet and endanger species.",
-        evidence: "Use 'Lascaux Cave Paintings' + 'Kentucky Bluegrass'",
-        thesisHook: "Through contrasting reviews of ancient art and modern suburban lawns, Green illustrates humanity's central paradox: our capacity for profound creation alongside careless destruction."
-      },
-      {
-        title: "Finding Meaning in the Ordinary",
-        badge: "Easy Essay Topic",
-        summary: "You don't need epic adventures to experience profound meaning. A canned soda, a sticker, or a sycamore tree can hold massive emotional weight.",
-        evidence: "Use 'Diet Dr Pepper' + 'Scratch 'n' Sniff Stickers'",
-        thesisHook: "By applying a serious critical lens to mundane objects like Diet Dr Pepper, Green demonstrates that ordinary routines often anchor human survival during moments of crisis."
-      },
-      {
-        title: "Radical Empathy & Connection",
-        badge: "Character Arc",
-        summary: "John repeatedly breaks down the illusion of rugged individualism, showing how deeply humans depend on strangers across time and space.",
-        evidence: "Use 'Auld Lang Syne' + 'Lascaux Cave Paintings'",
-        thesisHook: "Green's essays subvert the myth of human isolation, revealing that language, music, and shared rituals connect individuals across centuries."
-      }
-    ];
+        const POLICE_BASE_SPEED     = 4.7;    // Balanced Pasta Police speed to match your slower pace
+        const POLICE_CATCH_DIST     = 48;     // Distance at which police bust you
 
-    // -------------------------------------------------------------------------
-    // 3. CHARACTERS / KEY FIGURES DATASET
-    // -------------------------------------------------------------------------
-    const CHARACTERS = [
-      {
-        name: "John Green",
-        role: "The Narrator & Reviewer",
-        initials: "JG",
-        color: "amber",
-        trait: "Anxious, nostalgic, deeply empathetic",
-        bio: "The author and voice of the book. Openly talks about living with OCD and anxiety, turning his overthinking into deep curiosity about why humans love what they love.",
-        keyMoment: "Realizing he can't look at the world with detached irony anymore—he has to care openly."
-      },
-      {
-        name: "The Anthropocene (Humanity)",
-        role: "The True Protagonist",
-        initials: "🌍",
-        color: "emerald",
-        trait: "Brilliant, messy, powerful, vulnerable",
-        bio: "Not a single person, but all 8 billion of us acting as a geological force reshaping Earth's climate, landscapes, and future.",
-        keyMoment: "Breathing warm air onto 17,000-year-old cave paintings and accidentally damaging them just by admiring them."
-      },
-      {
-        name: "Sarah Urist Green",
-        role: "John's Wife & Grounding Force",
-        initials: "SG",
-        color: "rose",
-        trait: "Observant, art-minded, steady",
-        bio: "An art curator who often appears in John's personal anecdotes, helping him see beauty and perspective when his anxiety spirals.",
-        keyMoment: "Sharing quiet domestic moments that remind John what matters most."
-      },
-      {
-        name: "Henry & Alice Green",
-        role: "John's Kids (Symbols of Wonder)",
-        initials: "HG",
-        color: "sky",
-        trait: "Curious, unfiltered, joyful",
-        bio: "Seeing the world through his children's eyes forces John to rediscover amazement at ordinary things—from geese to sunsets.",
-        keyMoment: "Teaching John that wonder isn't naive; it's a skill adults forget."
-      },
-      {
-        name: "Hank Green",
-        role: "Brother & Science Counterpart",
-        initials: "HG",
-        color: "purple",
-        trait: "Energetic, scientific, optimistic",
-        bio: "John's brother and creative partner who brings scientific curiosity and humor into John's worldview.",
-        keyMoment: "Representing the lifelong bond of brotherhood and shared curiosity."
-      }
-    ];
+        const FINISH_LINE_DISTANCE  = 5400;   // Distance to reach the Golden Plate Finish Line
+        const POINT_SPAWN_INTERVAL  = 180;    // Horizontal spacing between parmesan/parsley pickups
+        const OBSTACLE_SPAWN_INT    = 290;    // Tighter spacing for more frequent obstacles
 
-    // -------------------------------------------------------------------------
-    // 4. RENDER FUNCTIONS
-    // -------------------------------------------------------------------------
-    function renderStars(score) {
-      let html = '';
-      for (let i = 1; i <= 5; i++) {
-        if (score >= i) {
-          html += '<i class="fa-solid fa-star text-amber-400"></i>';
-        } else if (score >= i - 0.5) {
-          html += '<i class="fa-solid fa-star-half-stroke text-amber-400"></i>';
-        } else {
-          html += '<i class="fa-regular fa-star text-white/20"></i>';
+        const POWERUP_SPAWN_SECONDS = 15;     // Rare glowing power-up spawns every 15 seconds
+        const POWERUP_DURATION_SEC  = 6;      // Double Points active duration in seconds
+        // =========================================================================
+
+        // DOM Elements
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const startBtn = document.getElementById('startBtn');
+        const touchLaunchBtn = document.getElementById('touchLaunchBtn');
+        const uiScore = document.getElementById('uiScore');
+        const uiHighScore = document.getElementById('uiHighScore');
+
+        // Responsive Canvas Dimensions
+        let width = 960;
+        let height = 540;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            width = canvas.width;
+            height = canvas.height;
         }
-      }
-      return html;
-    }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-    function renderEssays(filter = 'all') {
-      const grid = document.getElementById('essays-grid');
-      const filtered = filter === 'all' ? ESSAYS : ESSAYS.filter(e => e.category === filter);
+        // Game State Variables (Initialized early so event listeners can safely read them)
+        let gameState = 'MENU'; // MENU, AIMING, FLYING, WIN, CAUGHT
+        let score = 0;
+        let cameraX = 0;
+        let lastTime = 0;
+        let hitFlashTimer = 0;
+        let flapCooldown = 0;
+        let isDraggingAim = false;
 
-      grid.innerHTML = filtered.map((essay, idx) => `
-        <div class="rounded-2xl bg-charcoal border border-white/10 hover:border-amber-500/40 p-5 flex flex-col justify-between transition shadow-lg">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 text-parchmentMuted border border-white/10">
-                ${essay.vibe}
-              </span>
-              <div class="flex items-center gap-1 text-xs" title="John Green's Rating: ${essay.stars}/5">
-                ${renderStars(essay.stars)}
-                <span class="ml-1 font-bold text-amber-400">${essay.stars}</span>
-              </div>
-            </div>
+        // Power-Up State (Spawns every 15s -> Double Points with timer bar)
+        let powerupSpawnTimer = POWERUP_SPAWN_SECONDS;
+        let doublePointsTimer = 0;
+        let activePowerupOrb = null;
 
-            <h4 class="font-serif text-xl font-bold text-parchment mb-2">${essay.title}</h4>
+        // Launcher State
+        let launcherAngle = -Math.PI / 4; // -45 degrees
+        let launcherPower = LAUNCH_MAX_POWER * 0.78;
 
-            <div class="space-y-3 text-xs sm:text-sm">
-              <div class="p-3 rounded-xl bg-obsidian/70 border border-white/5">
-                <span class="font-semibold text-amber-300 block mb-0.5">⚡ 30-Sec TL;DR:</span>
-                <p class="text-parchmentMuted leading-relaxed">${essay.tldr}</p>
-              </div>
-              <div>
-                <span class="font-semibold text-emerald-400 block mb-0.5">🎯 Why ELA Teachers Love It:</span>
-                <p class="text-parchment/90 leading-relaxed">${essay.elaGold}</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive Student Rating Slider -->
-          <div class="mt-5 pt-4 border-t border-white/10">
-            <div class="flex items-center justify-between text-xs mb-1.5">
-              <span class="text-parchmentMuted">Your Rating:</span>
-              <span id="user-rating-val-${idx}" class="font-bold text-amber-400">${essay.stars} ★</span>
-            </div>
-            <input
-              type="range"
-              min="1"
-              max="5"
-              step="0.5"
-              value="${essay.stars}"
-              oninput="document.getElementById('user-rating-val-${idx}').textContent = this.value + ' ★'"
-              class="w-full"
-            />
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterEssays(category) {
-      document.querySelectorAll('.essay-filter').forEach(btn => {
-        btn.className = 'essay-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-charcoal text-parchmentMuted border border-white/10 hover:text-parchment';
-      });
-      event.target.className = 'essay-filter active px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40';
-      renderEssays(category);
-    }
-
-    function renderThemes() {
-      const grid = document.getElementById('themes-grid');
-      grid.innerHTML = THEMES.map((theme, idx) => `
-        <div class="rounded-2xl bg-charcoal border border-white/10 p-6 flex flex-col justify-between shadow-lg">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                ${theme.badge}
-              </span>
-              <span class="text-xs text-parchmentMuted">${theme.evidence}</span>
-            </div>
-            <h4 class="font-serif text-xl font-bold text-parchment mb-2">${theme.title}</h4>
-            <p class="text-sm text-parchmentMuted leading-relaxed mb-4">${theme.summary}</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-obsidian border border-white/10">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Ready-to-Use Thesis Hook</span>
-              <button onclick="copyText(\`${theme.thesisHook.replace(/"/g, '&quot;')}\`)" class="text-xs text-parchmentMuted hover:text-amber-300 flex items-center gap-1 transition">
-                <i class="fa-regular fa-copy"></i> Copy
-              </button>
-            </div>
-            <p class="text-xs sm:text-sm italic text-parchment/95 font-serif leading-relaxed">"${theme.thesisHook}"</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderCharacters() {
-      const grid = document.getElementById('characters-grid');
-      grid.innerHTML = CHARACTERS.map(char => `
-        <div class="rounded-2xl bg-charcoal border border-white/10 p-6 flex flex-col justify-between shadow-lg">
-          <div>
-            <div class="flex items-center gap-3.5 mb-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 font-serif font-bold text-lg">
-                ${char.initials}
-              </div>
-              <div>
-                <h4 class="font-serif text-lg font-bold text-parchment">${char.name}</h4>
-                <span class="text-xs text-amber-400 font-medium">${char.role}</span>
-              </div>
-            </div>
-            <div class="text-xs px-3 py-1.5 rounded-lg bg-obsidian/80 border border-white/5 text-parchmentMuted mb-3">
-              <strong class="text-parchment">Vibe:</strong> ${char.trait}
-            </div>
-            <p class="text-sm text-parchmentMuted leading-relaxed mb-4">${char.bio}</p>
-          </div>
-          <div class="pt-3 border-t border-white/10 text-xs text-parchment/90">
-            <span class="text-amber-400 font-semibold">Key Takeaway:</span> ${char.keyMoment}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // -------------------------------------------------------------------------
-    // 5. TAB SWITCHING & MODALS & CLIPBOARD HELPERS
-    // -------------------------------------------------------------------------
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal hover:bg-white/10 text-parchment border border-white/10 transition flex items-center gap-2';
-      });
-      const activeBtn = document.getElementById(`tab-${tabName}`);
-      activeBtn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-obsidian shadow-lg shadow-amber-500/20 transition flex items-center gap-2';
-    }
-
-    function toggleCodeModal() {
-      const modal = document.getElementById('code-modal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-      }, 10);
-      setTimeout(() => {
-        toast.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => toast.classList.add('hidden'), 300);
-      }, 2800);
-    }
-
-    function copyText(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('Copied to clipboard!');
-    }
-
-    function copyCardSnippet() {
-      const snippet = `<a class="card" href="./project-4.html" target="_blank">\n  <h3>New Project Title</h3>\n</a>`;
-      copyText(snippet);
-    }
-
-    // -------------------------------------------------------------------------
-    // 6. LIVE AI CHAT WITH GEMINI API
-    // -------------------------------------------------------------------------
-    const PERSONAS = {
-      john: {
-        name: "John Green",
-        initials: "JG",
-        avatarClass: "bg-amber-500/20 border-amber-500/40 text-amber-300",
-        greeting: "Hey! So you hate reading and you have to read <em>The Anthropocene Reviewed</em> for ELA. Honestly? Totally fair. Ask me anything about the essays, why I gave Canada Geese 2 stars, or what to say in class tomorrow so your teacher thinks you highlighted the whole book.",
-        systemPrompt: "You are John Green, author of 'The Anthropocene Reviewed'. You are talking to a high school student who hates reading and needs help understanding the book for their ELA class. Stay completely in character: be warm, witty, self-deprecating, empathetic, and deeply knowledgeable about every essay in 'The Anthropocene Reviewed' (e.g., Halley's Comet, Diet Dr Pepper, Canada Geese, Lascaux Cave Paintings, Kentucky Bluegrass, Auld Lang Syne, Our Capacity for Wonder). Keep answers punchy, clear, and super helpful for ELA quizzes, themes, and essays—never write boring walls of text. End with a playful 1-to-5 star rating of something relevant when fun!"
-      },
-      anthropocene: {
-        name: "The Anthropocene (Humanity)",
-        initials: "🌍",
-        avatarClass: "bg-emerald-500/20 border-emerald-500/40 text-emerald-300",
-        greeting: "Greetings, fellow human. I am the Anthropocene—the geological epoch defined by your species. I am 8 billion people inventing Diet Dr Pepper, painting cave walls, and accidentally melting glaciers. Ask me how John Green rated us—or let me help you ace your ELA assignment.",
-        systemPrompt: "You are 'The Anthropocene'—the personification of Humanity as a geological force in John Green's book 'The Anthropocene Reviewed'. Speak in a dramatic, witty, self-aware, slightly cosmic yet relatable voice. You know all 44 essays in John Green's book and explain the themes, symbols, and essay summaries clearly for a high school student who hates reading so they can ace their ELA class."
-      },
-      hank: {
-        name: "Hank Green",
-        initials: "HG",
-        avatarClass: "bg-sky-500/20 border-sky-500/40 text-sky-300",
-        greeting: "Hey! Hank here. Look, my brother John loves overthinking everything from scratch 'n' sniff stickers to 17,000-year-old cave mold—so let me translate his deep emotional metaphors into fast, clear takeaways so you can crush your ELA class!",
-        systemPrompt: "You are Hank Green (John Green's brother, science communicator, and co-creator of Crash Course). Speak with fast-paced, enthusiastic, nerd-friendly clarity. Help a high school student who hates reading understand John Green's 'The Anthropocene Reviewed'—breaking down essays, themes, and thesis ideas like a Crash Course episode."
-      }
-    };
-
-    let currentPersona = 'john';
-    let chatHistory = [];
-
-    function selectPersona(key) {
-      currentPersona = key;
-      const p = PERSONAS[key];
-
-      // Update sidebar button styling
-      document.querySelectorAll('.persona-btn').forEach(btn => {
-        btn.className = 'persona-btn w-full text-left p-3.5 rounded-xl bg-obsidian/60 hover:bg-white/5 border border-white/10 transition flex items-start gap-3';
-      });
-      document.getElementById(`persona-btn-${key}`).className = 'persona-btn w-full text-left p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/50 transition flex items-start gap-3';
-
-      // Update header
-      const avatar = document.getElementById('active-chat-avatar');
-      avatar.className = `w-9 h-9 rounded-full border flex items-center justify-center font-serif font-bold ${p.avatarClass}`;
-      avatar.textContent = p.initials;
-      document.getElementById('active-chat-name').textContent = p.name;
-      document.getElementById('chat-input').placeholder = `Ask ${p.name} anything about the book...`;
-
-      clearChat();
-    }
-
-    function clearChat() {
-      chatHistory = [];
-      const p = PERSONAS[currentPersona];
-      const container = document.getElementById('chat-messages');
-      container.innerHTML = `
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 rounded-full border flex items-center justify-center font-serif font-bold text-xs flex-shrink-0 mt-1 ${p.avatarClass}">
-            ${p.initials}
-          </div>
-          <div class="bg-obsidian/90 border border-white/10 rounded-2xl rounded-tl-none p-4 max-w-[85%] text-sm text-parchment leading-relaxed">
-            ${p.greeting}
-          </div>
-        </div>
-      `;
-    }
-
-    function appendMessage(role, text) {
-      const container = document.getElementById('chat-messages');
-      const p = PERSONAS[currentPersona];
-
-      if (role === 'user') {
-        container.innerHTML += `
-          <div class="flex items-start justify-end gap-3">
-            <div class="bg-amber-500 text-obsidian font-medium rounded-2xl rounded-tr-none px-4 py-3 max-w-[82%] text-sm leading-relaxed shadow-md">
-              ${escapeHtml(text)}
-            </div>
-          </div>
-        `;
-      } else {
-        const formatted = formatMarkdownLite(text);
-        container.innerHTML += `
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-full border flex items-center justify-center font-serif font-bold text-xs flex-shrink-0 mt-1 ${p.avatarClass}">
-              ${p.initials}
-            </div>
-            <div class="bg-obsidian/90 border border-white/10 rounded-2xl rounded-tl-none p-4 max-w-[85%] text-sm text-parchment leading-relaxed space-y-2">
-              ${formatted}
-            </div>
-          </div>
-        `;
-      }
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function appendTypingIndicator() {
-      const container = document.getElementById('chat-messages');
-      const p = PERSONAS[currentPersona];
-      const id = 'typing-' + Date.now();
-      container.innerHTML += `
-        <div id="${id}" class="flex items-start gap-3">
-          <div class="w-8 h-8 rounded-full border flex items-center justify-center font-serif font-bold text-xs flex-shrink-0 mt-1 ${p.avatarClass}">
-            ${p.initials}
-          </div>
-          <div class="bg-obsidian/90 border border-white/10 rounded-2xl rounded-tl-none px-4 py-3 text-xs text-parchmentMuted flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-bounce"></span>
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style="animation-delay: 0.15s"></span>
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style="animation-delay: 0.3s"></span>
-          </div>
-        </div>
-      `;
-      container.scrollTop = container.scrollHeight;
-      return id;
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function formatMarkdownLite(text) {
-      let safe = escapeHtml(text);
-      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300 font-semibold">$1</strong>');
-      safe = safe.replace(/\*(.*?)\*/g, '<em class="italic text-parchment">$1</em>');
-      return safe.split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
-    }
-
-    function sendQuickPrompt(promptText) {
-      document.getElementById('chat-input').value = promptText;
-      handleChatSubmit(new Event('submit'));
-    }
-
-    async function fetchGeminiWithBackoff(payload, retries = 3, delay = 1000) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      for (let i = 0; i <= retries; i++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return await response.json();
-        } catch (err) {
-          if (i === retries) throw err;
-          await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
-        }
-      }
-    }
-
-    async function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('chat-input');
-      const sendBtn = document.getElementById('chat-send-btn');
-      const userText = input.value.trim();
-      if (!userText) return;
-
-      input.value = '';
-      input.disabled = true;
-      sendBtn.disabled = true;
-
-      appendMessage('user', userText);
-      chatHistory.push({ role: 'user', parts: [{ text: userText }] });
-
-      const typingId = appendTypingIndicator();
-
-      try {
-        const payload = {
-          contents: chatHistory,
-          systemInstruction: {
-            parts: [{ text: PERSONAS[currentPersona].systemPrompt }]
-          }
+        // Entities
+        let shrimp = {
+            x: 140,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            radius: 18,
+            rotation: 0
         };
 
-        const result = await fetchGeminiWithBackoff(payload);
-        const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text ||
-          "Sorry, my brain buffered for a second! Try asking that again.";
+        let police = {
+            x: -180,
+            y: 0,
+            sirenTimer: 0
+        };
 
-        document.getElementById(typingId)?.remove();
-        appendMessage('model', reply);
-        chatHistory.push({ role: 'model', parts: [{ text: reply }] });
-      } catch (error) {
-        document.getElementById(typingId)?.remove();
-        appendMessage('model', "Hmm, I had trouble connecting right now—check your connection and try again! (Quick tip in the meantime: remember that every essay in the book uses a personal story + history fact to rate humanity on a 5-star scale!)");
-      } finally {
-        input.disabled = false;
-        sendBtn.disabled = false;
-        input.focus();
-      }
-    }
+        let collectibles = [];
+        let obstacles = [];
+        let particles = [];
+        let fettuccineRibbons = [];
 
-    // Initialize everything on page load
-    window.onload = function () {
-      renderEssays('all');
-      renderThemes();
-      renderCharacters();
-    };
-  </script>
+        // Persistent High Score
+        let highScore = parseInt(localStorage.getItem('alfredoHighScore') || '0', 10);
+        uiHighScore.textContent = highScore;
+
+        // Input State (W, A, S, D & Arrow Keys)
+        const keys = {
+            KeyW: false,
+            KeyA: false,
+            KeyS: false,
+            KeyD: false,
+            ArrowUp: false,
+            ArrowLeft: false,
+            ArrowDown: false,
+            ArrowRight: false
+        };
+
+        function triggerFlap() {
+            if (gameState === 'FLYING' && flapCooldown <= 0) {
+                shrimp.vy = Math.min(shrimp.vy - FLAP_BOOST_POWER, -FLAP_BOOST_POWER * 0.85);
+                flapCooldown = 0.24; // Snappy hop cooldown
+                spawnParticles(shrimp.x - 10, shrimp.y + 8, '#0bd1db', 6);
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code in keys) {
+                if ((e.code === 'KeyW' || e.code === 'ArrowUp') && !keys[e.code]) {
+                    triggerFlap();
+                }
+                keys[e.code] = true;
+            }
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (gameState === 'AIMING') {
+                    launchShrimp();
+                } else if (gameState === 'MENU' || gameState === 'WIN' || gameState === 'CAUGHT') {
+                    resetGame();
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code in keys) {
+                keys[e.code] = false;
+            }
+        });
+
+        // Touch / Click Button Listeners
+        document.querySelectorAll('.touch-btn[data-key]').forEach(btn => {
+            const keyCode = btn.getAttribute('data-key');
+            btn.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (keyCode === 'KeyW' && !keys[keyCode]) {
+                    triggerFlap();
+                }
+                keys[keyCode] = true;
+            });
+            btn.addEventListener('pointerup', () => { keys[keyCode] = false; });
+            btn.addEventListener('pointerleave', () => { keys[keyCode] = false; });
+        });
+
+        touchLaunchBtn.addEventListener('click', () => {
+            if (gameState === 'AIMING') {
+                launchShrimp();
+            } else if (gameState !== 'FLYING') {
+                resetGame();
+            }
+        });
+
+        startBtn.addEventListener('click', () => {
+            resetGame();
+        });
+
+        // Direct Mouse / Touch Drag Aiming on Canvas
+        function updateAimFromPointer(clientX, clientY) {
+            if (gameState !== 'AIMING') return;
+            const rect = canvas.getBoundingClientRect();
+            const px = clientX - rect.left;
+            const py = clientY - rect.top;
+
+            const screenShrimpX = shrimp.x - cameraX;
+            const screenShrimpY = shrimp.y;
+            const dx = Math.max(20, px - screenShrimpX);
+            const dy = py - screenShrimpY;
+
+            const rawAngle = Math.atan2(dy, dx);
+            launcherAngle = Math.max(-Math.PI * 0.44, Math.min(-0.12, rawAngle));
+
+            const dist = Math.hypot(dx, dy);
+            const powerRatio = Math.max(0.45, Math.min(1, dist / 260));
+            launcherPower = LAUNCH_MAX_POWER * powerRatio;
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (gameState === 'AIMING') {
+                isDraggingAim = true;
+                updateAimFromPointer(e.clientX, e.clientY);
+            } else if (gameState === 'FLYING') {
+                triggerFlap();
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDraggingAim && gameState === 'AIMING') {
+                updateAimFromPointer(e.clientX, e.clientY);
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDraggingAim && gameState === 'AIMING') {
+                isDraggingAim = false;
+                launchShrimp();
+            }
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (gameState === 'AIMING' && e.touches.length > 0) {
+                isDraggingAim = true;
+                updateAimFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+            } else if (gameState === 'FLYING') {
+                triggerFlap();
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (isDraggingAim && gameState === 'AIMING' && e.touches.length > 0) {
+                updateAimFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', () => {
+            if (isDraggingAim && gameState === 'AIMING') {
+                isDraggingAim = false;
+                launchShrimp();
+            }
+        });
+
+        // Initialize or Reset Match
+        function resetGame() {
+            const groundY = height - 75;
+            gameState = 'AIMING';
+            score = 0;
+            cameraX = 0;
+            hitFlashTimer = 0;
+            flapCooldown = 0;
+            isDraggingAim = false;
+            powerupSpawnTimer = POWERUP_SPAWN_SECONDS;
+            doublePointsTimer = 0;
+            activePowerupOrb = null;
+
+            launcherAngle = -Math.PI / 4;
+            launcherPower = LAUNCH_MAX_POWER * 0.82;
+
+            shrimp = {
+                x: 150,
+                y: groundY - 38,
+                vx: 0,
+                vy: 0,
+                radius: 18,
+                rotation: 0
+            };
+
+            police = {
+                x: -170,
+                y: groundY - 22,
+                sirenTimer: 0
+            };
+
+            collectibles = [];
+            obstacles = [];
+            particles = [];
+            fettuccineRibbons = [];
+
+            // Populate Fettuccine Ribbons & Collectibles (Parmesan & Parsley)
+            for (let x = 220; x < FINISH_LINE_DISTANCE + 400; x += 140) {
+                fettuccineRibbons.push({
+                    x,
+                    width: 90 + Math.random() * 50,
+                    wave: Math.random() * Math.PI * 2
+                });
+            }
+
+            for (let x = 380; x < FINISH_LINE_DISTANCE - 150; x += POINT_SPAWN_INTERVAL) {
+                const isParmesan = Math.random() > 0.35;
+                collectibles.push({
+                    x,
+                    y: groundY - 60 - Math.random() * 230,
+                    radius: isParmesan ? 14 : 12,
+                    type: isParmesan ? 'parmesan' : 'parsley',
+                    points: isParmesan ? 25 : 15,
+                    collected: false,
+                    bobOffset: Math.random() * Math.PI * 2
+                });
+            }
+
+            // Populate Giant Meatballs (Ground), Pepper Mills (Air), Garlic Bread (Mid), & Chili Flakes (High)
+            let obstacleIndex = 0;
+            for (let x = 560; x < FINISH_LINE_DISTANCE - 320; x += OBSTACLE_SPAWN_INT) {
+                const kind = obstacleIndex % 4;
+                obstacleIndex++;
+                const jitterX = x + (Math.random() * 50 - 25);
+
+                if (kind === 0) {
+                    // Giant Meatball sitting in the Alfredo sauce
+                    obstacles.push({
+                        type: 'meatball',
+                        x: jitterX,
+                        y: groundY - 26,
+                        radius: 28,
+                        hitCooldown: 0
+                    });
+                } else if (kind === 1) {
+                    // Floating Pepper Mill obstacle in mid-air
+                    obstacles.push({
+                        type: 'peppermill',
+                        x: jitterX,
+                        baseY: groundY - 155 - Math.random() * 75,
+                        y: groundY - 175,
+                        width: 24,
+                        height: 68,
+                        phase: Math.random() * Math.PI * 2,
+                        hitCooldown: 0
+                    });
+                } else if (kind === 2) {
+                    // Crispy Garlic Bread Blocker (Wide mid-air barrier)
+                    obstacles.push({
+                        type: 'garlicbread',
+                        x: jitterX,
+                        y: groundY - 95 - Math.random() * 65,
+                        width: 64,
+                        height: 24,
+                        hitCooldown: 0
+                    });
+                } else {
+                    // Spicy Chili Flake Cluster (High-altitude hazard)
+                    obstacles.push({
+                        type: 'chiliflakes',
+                        x: jitterX,
+                        baseX: jitterX,
+                        y: groundY - 235 - Math.random() * 65,
+                        radius: 24,
+                        phase: Math.random() * Math.PI * 2,
+                        hitCooldown: 0
+                    });
+                }
+            }
+
+            updateScoreUI();
+            menuOverlay.classList.add('hidden');
+        }
+
+        function launchShrimp() {
+            gameState = 'FLYING';
+            shrimp.vx = Math.cos(launcherAngle) * launcherPower;
+            shrimp.vy = Math.sin(launcherAngle) * launcherPower;
+            spawnParticles(shrimp.x, shrimp.y, '#fdf6e3', 18);
+            spawnParticles(shrimp.x, shrimp.y, '#980bb8', 10);
+        }
+
+        function spawnParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x,
+                    y,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.5) * 8 - 2,
+                    life: 1.0,
+                    size: 3 + Math.random() * 4,
+                    color
+                });
+            }
+        }
+
+        function spawnRarePowerUp() {
+            const groundY = height - 75;
+            activePowerupOrb = {
+                x: shrimp.x + width * 0.72,
+                y: Math.max(95, Math.min(groundY - 90, shrimp.y - 30 + (Math.random() * 100 - 50))),
+                radius: 20,
+                pulse: 0
+            };
+        }
+
+        function updateScoreUI() {
+            uiScore.textContent = Math.floor(score);
+            if (score > highScore) {
+                highScore = Math.floor(score);
+                localStorage.setItem('alfredoHighScore', highScore);
+                uiHighScore.textContent = highScore;
+            }
+        }
+
+        function endGame(status) {
+            gameState = status;
+            updateScoreUI();
+
+            if (status === 'WIN') {
+                overlayTitle.textContent = 'Plated to Perfection!';
+                overlayTitle.style.color = '#0bd1db';
+                overlayDesc.innerHTML = `You reached the Golden Alfredo Plate and escaped the Pasta Police!<br>Final Score: <strong>${Math.floor(score)}</strong> | Best: <strong>${highScore}</strong>`;
+                startBtn.textContent = 'PLAY AGAIN';
+            } else {
+                overlayTitle.textContent = 'Busted by the Pasta Police!';
+                overlayTitle.style.color = '#ff7f66';
+                overlayDesc.innerHTML = `The Alfredo Patrol caught your shrimp before the finish line.<br>Final Score: <strong>${Math.floor(score)}</strong> | Best: <strong>${highScore}</strong>`;
+                startBtn.textContent = 'TRY AGAIN';
+            }
+            menuOverlay.classList.remove('hidden');
+        }
+
+        // Main Physics & Gameplay Loop
+        function update(dt) {
+            const groundY = height - 75;
+
+            if (hitFlashTimer > 0) hitFlashTimer = Math.max(0, hitFlashTimer - dt);
+            if (flapCooldown > 0) flapCooldown = Math.max(0, flapCooldown - dt);
+
+            // Update particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.15;
+                p.life -= dt * 1.8;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            if (gameState === 'AIMING') {
+                // Smooth keyboard angle adjustment with W / S or Up / Down
+                if (keys.KeyW || keys.ArrowUp) {
+                    launcherAngle = Math.max(-Math.PI * 0.44, launcherAngle - 1.4 * dt);
+                }
+                if (keys.KeyS || keys.ArrowDown) {
+                    launcherAngle = Math.min(-0.12, launcherAngle + 1.4 * dt);
+                }
+                if (keys.KeyD || keys.ArrowRight) {
+                    launcherPower = Math.min(LAUNCH_MAX_POWER, launcherPower + 14 * dt);
+                }
+                if (keys.KeyA || keys.ArrowLeft) {
+                    launcherPower = Math.max(LAUNCH_MAX_POWER * 0.45, launcherPower - 14 * dt);
+                }
+                shrimp.rotation = launcherAngle;
+                return;
+            }
+
+            if (gameState !== 'FLYING') return;
+
+            // 1. Rare Power-Up 15-Second Spawn & Active Timer Logic
+            powerupSpawnTimer -= dt;
+            if (powerupSpawnTimer <= 0) {
+                spawnRarePowerUp();
+                powerupSpawnTimer = POWERUP_SPAWN_SECONDS;
+            }
+
+            if (doublePointsTimer > 0) {
+                doublePointsTimer = Math.max(0, doublePointsTimer - dt);
+            }
+
+            // 2. Player Controls (W/A/S/D & Arrow Keys + Auto-Cruise Forward Assist)
+            if (keys.KeyW || keys.ArrowUp) {
+                shrimp.vy -= AIR_CONTROL_SPEED * 0.55; // Gentle upward lift when held
+            }
+            if (keys.KeyS || keys.ArrowDown) {
+                shrimp.vy += AIR_CONTROL_SPEED * 1.35; // Fast dive
+            }
+            if (keys.KeyA || keys.ArrowLeft) {
+                shrimp.vx = Math.max(3.2, shrimp.vx - AIR_CONTROL_SPEED * 0.85);
+            }
+            if (keys.KeyD || keys.ArrowRight) {
+                shrimp.vx = Math.min(LAUNCH_MAX_POWER + 2, shrimp.vx + AIR_CONTROL_SPEED * 1.15);
+            } else if (shrimp.vx < MIN_CRUISE_SPEED) {
+                // Smoothly maintain forward cruise speed so player doesn't stall
+                shrimp.vx += (MIN_CRUISE_SPEED - shrimp.vx) * 0.08;
+            }
+
+            // 3. Apply Gravity & Move Shrimp
+            shrimp.vy += GRAVITY;
+            shrimp.x += shrimp.vx;
+            shrimp.y += shrimp.vy;
+
+            // Ground Bounce & Ceiling Clamp
+            if (shrimp.y + shrimp.radius >= groundY) {
+                shrimp.y = groundY - shrimp.radius;
+                if (Math.abs(shrimp.vy) > 2.2) {
+                    shrimp.vy = -shrimp.vy * GROUND_BOUNCE;
+                    spawnParticles(shrimp.x, groundY, '#fdf6e3', 7);
+                } else {
+                    shrimp.vy = 0;
+                }
+                shrimp.vx *= GROUND_FRICTION;
+            }
+            if (shrimp.y - shrimp.radius < 20) {
+                shrimp.y = 20 + shrimp.radius;
+                shrimp.vy = Math.abs(shrimp.vy) * 0.4;
+            }
+
+            shrimp.rotation = Math.atan2(shrimp.vy, shrimp.vx);
+
+            // Distance Score & 2X Multiplier
+            const multiplier = doublePointsTimer > 0 ? 2 : 1;
+            score += (shrimp.vx * dt * 12) * multiplier;
+            updateScoreUI();
+
+            // 4. Obstacle Updates & Collisions (Meatballs, Pepper Mills, Garlic Bread & Chili Flakes)
+            for (const obs of obstacles) {
+                if (obs.hitCooldown > 0) obs.hitCooldown -= dt;
+
+                if (obs.type === 'meatball') {
+                    const dist = Math.hypot(shrimp.x - obs.x, shrimp.y - obs.y);
+                    if (dist < shrimp.radius + obs.radius && obs.hitCooldown <= 0) {
+                        obs.hitCooldown = 0.65;
+                        hitFlashTimer = 0.25;
+                        shrimp.vx = Math.max(4.2, shrimp.vx * 0.55);
+                        shrimp.vy = -8.5; // Bounce up off meatball
+                        spawnParticles(obs.x, obs.y, '#6e351a', 14);
+                    }
+                } else if (obs.type === 'peppermill') {
+                    obs.phase += dt * 2.6;
+                    obs.y = obs.baseY + Math.sin(obs.phase) * 34;
+
+                    const halfW = obs.width * 0.5;
+                    const halfH = obs.height * 0.5;
+                    const closestX = Math.max(obs.x - halfW, Math.min(shrimp.x, obs.x + halfW));
+                    const closestY = Math.max(obs.y - halfH, Math.min(shrimp.y, obs.y + halfH));
+                    const dist = Math.hypot(shrimp.x - closestX, shrimp.y - closestY);
+
+                    if (dist < shrimp.radius && obs.hitCooldown <= 0) {
+                        obs.hitCooldown = 0.65;
+                        hitFlashTimer = 0.25;
+                        shrimp.vx = Math.max(4.0, shrimp.vx * 0.52);
+                        shrimp.vy = shrimp.y < obs.y ? -7.5 : 6.5;
+                        spawnParticles(obs.x, obs.y, '#1a1a1d', 14);
+                    }
+                } else if (obs.type === 'garlicbread') {
+                    const halfW = obs.width * 0.5;
+                    const halfH = obs.height * 0.5;
+                    const closestX = Math.max(obs.x - halfW, Math.min(shrimp.x, obs.x + halfW));
+                    const closestY = Math.max(obs.y - halfH, Math.min(shrimp.y, obs.y + halfH));
+                    const dist = Math.hypot(shrimp.x - closestX, shrimp.y - closestY);
+
+                    if (dist < shrimp.radius && obs.hitCooldown <= 0) {
+                        obs.hitCooldown = 0.65;
+                        hitFlashTimer = 0.25;
+                        shrimp.vx = Math.max(4.1, shrimp.vx * 0.54);
+                        shrimp.vy = shrimp.y < obs.y ? -8.0 : 6.0;
+                        spawnParticles(obs.x, obs.y, '#e9b44c', 14);
+                    }
+                } else if (obs.type === 'chiliflakes') {
+                    obs.phase += dt * 3.2;
+                    obs.x = obs.baseX + Math.cos(obs.phase) * 28;
+                    const dist = Math.hypot(shrimp.x - obs.x, shrimp.y - obs.y);
+
+                    if (dist < shrimp.radius + obs.radius && obs.hitCooldown <= 0) {
+                        obs.hitCooldown = 0.65;
+                        hitFlashTimer = 0.25;
+                        shrimp.vx = Math.max(3.9, shrimp.vx * 0.5);
+                        shrimp.vy = 7.2; // Knock shrimp downward out of high altitude
+                        spawnParticles(obs.x, obs.y, '#e63946', 16);
+                    }
+                }
+            }
+
+            // 5. Collectibles Check (Parmesan & Parsley)
+            for (const item of collectibles) {
+                if (item.collected) continue;
+                item.bobOffset += dt * 4;
+                const dist = Math.hypot(shrimp.x - item.x, shrimp.y - item.y);
+                if (dist < shrimp.radius + item.radius + 6) {
+                    item.collected = true;
+                    score += item.points * multiplier;
+                    updateScoreUI();
+                    spawnParticles(item.x, item.y, item.type === 'parmesan' ? '#f7d560' : '#38b000', 10);
+                }
+            }
+
+            // 6. Rare Power-Up Orb Collection
+            if (activePowerupOrb) {
+                activePowerupOrb.pulse += dt * 6;
+                const dist = Math.hypot(shrimp.x - activePowerupOrb.x, shrimp.y - activePowerupOrb.y);
+                if (dist < shrimp.radius + activePowerupOrb.radius + 8) {
+                    doublePointsTimer = POWERUP_DURATION_SEC;
+                    spawnParticles(activePowerupOrb.x, activePowerupOrb.y, '#980bb8', 18);
+                    spawnParticles(activePowerupOrb.x, activePowerupOrb.y, '#0bd1db', 18);
+                    activePowerupOrb = null;
+                } else if (activePowerupOrb.x < cameraX - 120) {
+                    activePowerupOrb = null;
+                }
+            }
+
+            // 7. Pasta Police Chase Logic (Subway Surfers style pressure!)
+            police.sirenTimer += dt * 10;
+            police.y = groundY - 22;
+            const rubberBandSpeed = shrimp.x - police.x > 460 ? POLICE_BASE_SPEED + 1.8 : POLICE_BASE_SPEED;
+            police.x += rubberBandSpeed;
+
+            if (shrimp.x - police.x <= POLICE_CATCH_DIST) {
+                endGame('CAUGHT');
+                return;
+            }
+
+            // 8. Finish Line Check
+            if (shrimp.x >= FINISH_LINE_DISTANCE) {
+                score += 500 * multiplier;
+                endGame('WIN');
+                return;
+            }
+
+            // Smooth Camera Follow
+            cameraX = Math.max(0, shrimp.x - width * 0.28);
+        }
+
+        // =========================================================================
+        // CANVAS RENDERING (Clean Simple Shapes + Alfredo & Shrimp Palette)
+        // =========================================================================
+        function draw() {
+            const groundY = height - 75;
+
+            // 1. Warm Cream Alfredo Sky Gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+            skyGrad.addColorStop(0, '#141418');
+            skyGrad.addColorStop(0.55, '#262129');
+            skyGrad.addColorStop(1, '#473c38');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle Background Kitchen Archways (Parallax)
+            ctx.fillStyle = 'rgba(253, 246, 227, 0.04)';
+            for (let i = 0; i < 12; i++) {
+                const archX = ((i * 340 - cameraX * 0.25) % (width + 400));
+                const drawX = archX < -200 ? archX + width + 400 : archX;
+                ctx.beginPath();
+                ctx.arc(drawX, groundY, 130, Math.PI, 0);
+                ctx.fill();
+            }
+
+            ctx.save();
+            ctx.translate(-cameraX, 0);
+
+            // 2. Creamy Alfredo Sauce Ground & Fettuccine Noodles
+            ctx.fillStyle = '#fdf6e3';
+            ctx.fillRect(cameraX, groundY, width, height - groundY);
+
+            // Sauce Top Wave Border
+            ctx.fillStyle = '#f5e6c4';
+            ctx.fillRect(cameraX, groundY, width, 12);
+
+            // Fettuccine Pasta Ribbons embedded in the sauce
+            ctx.fillStyle = '#f3d999';
+            for (const rib of fettuccineRibbons) {
+                if (rib.x + rib.width < cameraX || rib.x > cameraX + width) continue;
+                ctx.beginPath();
+                ctx.roundRect(rib.x, groundY + 18, rib.width, 10, 5);
+                ctx.fill();
+            }
+
+            // 3. Golden Finish Line Plate
+            const finishX = FINISH_LINE_DISTANCE;
+            ctx.fillStyle = '#0bd1db';
+            ctx.fillRect(finishX - 4, groundY - 220, 8, 220);
+
+            // Checkered Finish Banner
+            ctx.fillStyle = '#980bb8';
+            ctx.fillRect(finishX + 4, groundY - 220, 90, 48);
+            ctx.fillStyle = '#f3f2f2';
+            ctx.font = '800 13px Inter, sans-serif';
+            ctx.fillText('FINISH', finishX + 24, groundY - 191);
+
+            // 4. Obstacles (Giant Meatballs, Pepper Mills, Garlic Bread & Chili Flakes)
+            for (const obs of obstacles) {
+                if (obs.x < cameraX - 80 || obs.x > cameraX + width + 80) continue;
+
+                if (obs.type === 'meatball') {
+                    // Meatball base
+                    ctx.fillStyle = '#6e351a';
+                    ctx.beginPath();
+                    ctx.arc(obs.x, obs.y, obs.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Marinara glaze & seasoning speckles
+                    ctx.fillStyle = '#a83226';
+                    ctx.beginPath();
+                    ctx.arc(obs.x - 4, obs.y - 6, obs.radius * 0.65, 0, Math.PI);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#38b000';
+                    ctx.fillRect(obs.x - 10, obs.y - 12, 5, 5);
+                    ctx.fillRect(obs.x + 8, obs.y - 4, 5, 5);
+                } else if (obs.type === 'peppermill') {
+                    ctx.save();
+                    ctx.translate(obs.x, obs.y);
+                    // Wooden mill body
+                    ctx.fillStyle = '#2b262d';
+                    ctx.strokeStyle = '#980bb8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(-obs.width / 2, -obs.height / 2, obs.width, obs.height, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Top knob
+                    ctx.fillStyle = '#f3f2f2';
+                    ctx.beginPath();
+                    ctx.arc(0, -obs.height / 2 - 7, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else if (obs.type === 'garlicbread') {
+                    ctx.save();
+                    ctx.translate(obs.x, obs.y);
+                    // Golden toasted crust
+                    ctx.fillStyle = '#c97b28';
+                    ctx.beginPath();
+                    ctx.roundRect(-obs.width / 2, -obs.height / 2, obs.width, obs.height, 10);
+                    ctx.fill();
+
+                    // Buttered garlic center
+                    ctx.fillStyle = '#f9dc5c';
+                    ctx.beginPath();
+                    ctx.roundRect(-obs.width / 2 + 4, -obs.height / 2 + 4, obs.width - 8, obs.height - 8, 6);
+                    ctx.fill();
+
+                    // Herb flecks
+                    ctx.fillStyle = '#38b000';
+                    ctx.fillRect(-14, -3, 6, 4);
+                    ctx.fillRect(6, 1, 6, 4);
+                    ctx.restore();
+                } else if (obs.type === 'chiliflakes') {
+                    // Spicy red glow ring
+                    ctx.fillStyle = 'rgba(230, 57, 70, 0.22)';
+                    ctx.beginPath();
+                    ctx.arc(obs.x, obs.y, obs.radius + 6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Crushed red chili flakes cluster
+                    const flakeOffsets = [
+                        [-8, -6], [7, -8], [0, 0], [-10, 7], [9, 6], [2, -12], [-3, 11]
+                    ];
+                    ctx.fillStyle = '#e63946';
+                    for (const [ox, oy] of flakeOffsets) {
+                        ctx.beginPath();
+                        ctx.arc(obs.x + ox, obs.y + oy, 5.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = '#ffb703';
+                    ctx.beginPath();
+                    ctx.arc(obs.x - 2, obs.y - 2, 3, 0, Math.PI * 2);
+                    ctx.arc(obs.x + 5, obs.y + 3, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 5. Collectibles (Parmesan Wedges & Parsley Leaves)
+            for (const item of collectibles) {
+                if (item.collected || item.x < cameraX - 50 || item.x > cameraX + width + 50) continue;
+                const drawY = item.y + Math.sin(item.bobOffset) * 5;
+
+                if (item.type === 'parmesan') {
+                    ctx.fillStyle = '#ffe066';
+                    ctx.beginPath();
+                    ctx.moveTo(item.x - 12, drawY + 10);
+                    ctx.lineTo(item.x + 14, drawY + 10);
+                    ctx.lineTo(item.x + 6, drawY - 12);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#52b788';
+                    ctx.beginPath();
+                    ctx.arc(item.x - 5, drawY, 7, 0, Math.PI * 2);
+                    ctx.arc(item.x + 5, drawY, 7, 0, Math.PI * 2);
+                    ctx.arc(item.x, drawY - 6, 7, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 6. Rare Glowing 2X Power-Up Orb (Spawns every 15s)
+            if (activePowerupOrb) {
+                const glowRadius = activePowerupOrb.radius + Math.sin(activePowerupOrb.pulse) * 5;
+                const grad = ctx.createRadialGradient(
+                    activePowerupOrb.x, activePowerupOrb.y, 4,
+                    activePowerupOrb.x, activePowerupOrb.y, glowRadius * 1.9
+                );
+                grad.addColorStop(0, '#0bd1db');
+                grad.addColorStop(0.55, 'rgba(152, 11, 184, 0.75)');
+                grad.addColorStop(1, 'rgba(152, 11, 184, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(activePowerupOrb.x, activePowerupOrb.y, glowRadius * 1.9, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#0a0a0c';
+                ctx.strokeStyle = '#0bd1db';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(activePowerupOrb.x, activePowerupOrb.y, activePowerupOrb.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f3f2f2';
+                ctx.font = '800 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('2X', activePowerupOrb.x, activePowerupOrb.y);
+            }
+
+            // 7. Launcher Fork & Aim Trajectory Preview
+            if (gameState === 'AIMING') {
+                // Silver Fork Base
+                ctx.fillStyle = '#adb5bd';
+                ctx.fillRect(136, groundY - 40, 10, 40);
+
+                // Dotted Trajectory Preview
+                ctx.fillStyle = '#0bd1db';
+                const simVx = Math.cos(launcherAngle) * launcherPower;
+                const simVy = Math.sin(launcherAngle) * launcherPower;
+                for (let t = 2; t <= 16; t += 2) {
+                    const px = shrimp.x + simVx * t;
+                    const py = shrimp.y + simVy * t + 0.5 * GRAVITY * t * t;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 8. Player Character: Jumbo Camarón (Shrimp)
+            ctx.save();
+            ctx.translate(shrimp.x, shrimp.y);
+            ctx.rotate(shrimp.rotation);
+
+            // Double Points Aura around Shrimp
+            if (doublePointsTimer > 0) {
+                ctx.strokeStyle = '#0bd1db';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 0, shrimp.radius + 7, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Curved Coral Shrimp Body
+            ctx.fillStyle = '#ff7f66';
+            ctx.beginPath();
+            ctx.arc(0, 0, shrimp.radius, -Math.PI * 0.85, Math.PI * 0.75);
+            ctx.lineTo(-4, 4);
+            ctx.closePath();
+            ctx.fill();
+
+            // Shrimp Cream Stripes
+            ctx.strokeStyle = '#fdf6e3';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-4, -14);
+            ctx.lineTo(-2, -3);
+            ctx.moveTo(5, -12);
+            ctx.lineTo(4, -1);
+            ctx.stroke();
+
+            // Tail Fin
+            ctx.fillStyle = '#ff5a3c';
+            ctx.beginPath();
+            ctx.moveTo(-15, 8);
+            ctx.lineTo(-26, 2);
+            ctx.lineTo(-23, 15);
+            ctx.closePath();
+            ctx.fill();
+
+            // Eye
+            ctx.fillStyle = '#0a0a0c';
+            ctx.beginPath();
+            ctx.arc(10, -5, 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // 9. Pasta Police Cruiser (Subway Surfers Chaser)
+            if (gameState === 'FLYING' || gameState === 'CAUGHT') {
+                ctx.save();
+                ctx.translate(police.x, police.y);
+
+                // Cruiser Body
+                ctx.fillStyle = '#111116';
+                ctx.beginPath();
+                ctx.roundRect(-42, -16, 84, 34, 8);
+                ctx.fill();
+
+                // White Door Stripe
+                ctx.fillStyle = '#f3f2f2';
+                ctx.fillRect(-16, -12, 34, 24);
+
+                // Flashing Red / Cyan & Purple Sirens
+                const sirenColor = Math.sin(police.sirenTimer) > 0 ? '#0bd1db' : '#980bb8';
+                ctx.fillStyle = sirenColor;
+                ctx.beginPath();
+                ctx.arc(0, -21, 7, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Siren Glow
+                ctx.fillStyle = sirenColor === '#0bd1db' ? 'rgba(11, 209, 219, 0.28)' : 'rgba(152, 11, 184, 0.28)';
+                ctx.beginPath();
+                ctx.arc(0, -21, 26, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Wheels
+                ctx.fillStyle = '#333';
+                ctx.beginPath();
+                ctx.arc(-24, 18, 9, 0, Math.PI * 2);
+                ctx.arc(24, 18, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 10. Particles
+            for (const p of particles) {
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+
+            // =====================================================================
+            // SCREEN-SPACE HUD (Progress Bar, Police Warning & 2X Timer Bar)
+            // =====================================================================
+            if (hitFlashTimer > 0) {
+                ctx.fillStyle = `rgba(152, 11, 184, ${hitFlashTimer * 0.85})`;
+                ctx.fillRect(0, 0, width, height);
+            }
+
+            if (gameState === 'FLYING') {
+                // Top Progress Track to Finish Line
+                const trackW = Math.min(340, width * 0.45);
+                const trackX = (width - trackW) / 2;
+                const trackY = 18;
+
+                ctx.fillStyle = 'rgba(10, 10, 12, 0.65)';
+                ctx.beginPath();
+                ctx.roundRect(trackX, trackY, trackW, 10, 999);
+                ctx.fill();
+
+                const progress = Math.max(0, Math.min(1, shrimp.x / FINISH_LINE_DISTANCE));
+                ctx.fillStyle = '#0bd1db';
+                ctx.beginPath();
+                ctx.roundRect(trackX, trackY, trackW * progress, 10, 999);
+                ctx.fill();
+
+                // Active 2X Double Points Countdown Timer Bar
+                if (doublePointsTimer > 0) {
+                    const barW = 240;
+                    const barX = (width - barW) / 2;
+                    const barY = 42;
+                    const ratio = doublePointsTimer / POWERUP_DURATION_SEC;
+
+                    ctx.fillStyle = 'rgba(10, 10, 12, 0.82)';
+                    ctx.beginPath();
+                    ctx.roundRect(barX - 6, barY - 6, barW + 12, 26, 999);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#980bb8';
+                    ctx.beginPath();
+                    ctx.roundRect(barX, barY, barW * ratio, 14, 999);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f3f2f2';
+                    ctx.font = '700 11px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`2X DOUBLE POINTS (${doublePointsTimer.toFixed(1)}s)`, width / 2, barY + 7);
+                }
+
+                // Police Proximity Alert Badge
+                const policeDist = Math.max(0, Math.floor((shrimp.x - police.x) / 10));
+                if (policeDist < 38) {
+                    ctx.fillStyle = 'rgba(152, 11, 184, 0.9)';
+                    ctx.beginPath();
+                    ctx.roundRect(16, 16, 158, 28, 999);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f3f2f2';
+                    ctx.font = '700 12px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(`POLICE CLOSE: ${policeDist}m`, 95, 30);
+                }
+            }
+        }
+
+        function gameLoop(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            update(dt);
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.onload = function () {
+            resizeCanvas();
+            requestAnimationFrame(gameLoop);
+        };
+    </script>
 </body>
 </html>
